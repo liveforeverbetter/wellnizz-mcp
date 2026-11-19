@@ -1,0 +1,8 @@
+extensions:
+  wellnizz:
+    type: streamable_http
+    name: wellnizz
+    enabled: true
+    uri: "https://app.wellnizz.com/mcp"
+    headers: {}
+    timeout: 300

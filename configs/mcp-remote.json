@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "wellnizz": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "mcp-remote",
+        "https://app.wellnizz.com/mcp",
+        "--transport",
+        "http-only"
+      ]
+    }
+  }
+}

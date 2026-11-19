@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "wellnizz": {
+      "type": "streamableHttp",
+      "url": "https://app.wellnizz.com/mcp",
+      "disabled": false,
+      "autoApprove": []
+    }
+  }
+}

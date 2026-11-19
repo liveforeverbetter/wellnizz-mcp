@@ -1,0 +1,30 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.wellnizz/health",
+  "title": "Wellnizz",
+  "description": "Your lab results, DNA files and wearable data explained in your agent, with action plans. EU-hosted.",
+  "version": "0.6.0",
+  "websiteUrl": "https://wellnizz.com/",
+  "icons": [
+    {
+      "src": "https://app.wellnizz.com/dashboard/mcp-icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "256x256"
+      ]
+    },
+    {
+      "src": "https://app.wellnizz.com/dashboard/favicon.svg",
+      "mimeType": "image/svg+xml",
+      "sizes": [
+        "any"
+      ]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://app.wellnizz.com/mcp"
+    }
+  ]
+}

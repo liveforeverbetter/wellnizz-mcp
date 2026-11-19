@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "wellnizz": {
+      "type": "http",
+      "url": "https://app.wellnizz.com/mcp"
+    }
+  }
+}
