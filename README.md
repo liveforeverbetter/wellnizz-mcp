@@ -1,5 +1,10 @@
 # Wellnizz MCP
 
+<p align="center">
+  <img src="assets/logo-400.png" width="128" height="128" alt="Wellnizz logo">
+</p>
+
+
 Setup snippets for the [Wellnizz](https://wellnizz.com) remote MCP server: explain lab results, DNA files, and wearable data inside your AI assistant, then get a weekly action plan.
 
 Wellnizz is free to use. There is no subscription or payment method. It is EU-hosted and GDPR-first. It is an educational wellness tool, not medical advice, a diagnosis, a prescription, or a substitute for a clinician.
@@ -12,9 +17,16 @@ Wellnizz is free to use. There is no subscription or payment method. It is EU-ho
 | Site | https://wellnizz.com |
 | Privacy | https://wellnizz.com/privacy/ |
 | Terms | https://wellnizz.com/terms/ |
-| Logo | https://app.wellnizz.com/dashboard/mcp-icon.png |
+| Logo (400×400) | [`assets/logo-400.png`](./assets/logo-400.png) |
+| Logo (1024×1024) | [`assets/wellnizz-logo-1024.png`](./assets/wellnizz-logo-1024.png) |
+| Logo (hosted 256×256) | https://app.wellnizz.com/dashboard/mcp-icon.png |
 
-A copy of the published registry document is in [`server.json`](./server.json). JSON and YAML snippets for individual clients are in [`configs/`](./configs/).
+[![Add to Cursor](https://cursor.com/deeplink/mcp-install-dark.svg)](https://cursor.com/install-mcp?name=wellnizz&config=eyJ1cmwiOiJodHRwczovL2FwcC53ZWxsbml6ei5jb20vbWNwIn0=)
+[![Install in VS Code](https://img.shields.io/badge/VS_Code-Install-0098FF?style=flat-square&logo=visualstudiocode&logoColor=white)](https://insiders.vscode.dev/redirect/mcp/install?name=wellnizz&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fapp.wellnizz.com%2Fmcp%22%7D)
+
+These badges install the remote server URL `https://app.wellnizz.com/mcp`. The Cursor link uses Cursor's `install-mcp` HTTPS handler (GitHub strips `cursor://` deeplinks). After install, OAuth sign-in opens in the browser. Step-by-step instructions for an AI agent, including the Cline config, are in [`llms-install.md`](./llms-install.md).
+
+A copy of the published registry document is in [`server.json`](./server.json). JSON and YAML snippets for individual clients are in [`configs/`](./configs/). Agent-oriented install steps, including Cline, are in [`llms-install.md`](./llms-install.md).
 
 ## Authentication
 
@@ -96,7 +108,7 @@ Verified against [Cursor MCP docs](https://cursor.com/docs/mcp). Project config 
 }
 ```
 
-Copy: [`configs/cursor.mcp.json`](./configs/cursor.mcp.json). Cursor supports OAuth for remote `url` servers. You can also add the server from **Customize**.
+Copy: [`configs/cursor.mcp.json`](./configs/cursor.mcp.json). Cursor supports OAuth for remote `url` servers. You can also use the **Add to Cursor** badge at the top of this README, or add the server from **Customize**.
 
 ### VS Code / GitHub Copilot
 
@@ -116,7 +128,7 @@ Verified against the [VS Code MCP configuration reference](https://code.visualst
 }
 ```
 
-Copy: [`configs/vscode.mcp.json`](./configs/vscode.mcp.json). You can also run **Chat: Open Customizations > MCP Servers > Add Server**, choose **HTTP**, and paste `https://app.wellnizz.com/mcp`. Official docs say new Copilot configs should use these native files, not the older `.vscode/mcp.json` `servers` format.
+Copy: [`configs/vscode.mcp.json`](./configs/vscode.mcp.json). You can also use the **Install in VS Code** badge at the top of this README, or run **Chat: Open Customizations > MCP Servers > Add Server**, choose **HTTP**, and paste `https://app.wellnizz.com/mcp`. Official docs say new Copilot configs should use these native files, not the older `.vscode/mcp.json` `servers` format.
 
 ### Cline
 
@@ -135,7 +147,7 @@ Verified against [Cline MCP docs](https://docs.cline.bot/mcp/mcp-overview). In t
 }
 ```
 
-Copy: [`configs/cline.mcp.json`](./configs/cline.mcp.json). Set `"type": "streamableHttp"` explicitly; omitting `type` defaults to legacy SSE. CLI alternative: `cline mcp add wellnizz https://app.wellnizz.com/mcp --transport http --yes`.
+Copy: [`configs/cline.mcp.json`](./configs/cline.mcp.json). Set `"type": "streamableHttp"` explicitly; omitting `type` defaults to legacy SSE. CLI alternative: `cline mcp add wellnizz https://app.wellnizz.com/mcp --transport http --yes`. Agents should follow [`llms-install.md`](./llms-install.md).
 
 ### Windsurf (Devin / Cascade)
 
