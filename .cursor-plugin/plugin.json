@@ -1,0 +1,14 @@
+{
+  "name": "wellnizz",
+  "displayName": "Wellnizz",
+  "version": "0.5.2",
+  "description": "Understand your biomarkers, wearables and genetics through your agent. Explore clear explanations, visual summaries, and practical next steps. Free to use. No subscription or payment method.",
+  "logo": "assets/icon-512.png",
+  "author": {
+    "name": "Wellnizz",
+    "url": "https://wellnizz.com"
+  },
+  "homepage": "https://wellnizz.com",
+  "license": "AGPL-3.0-only",
+  "keywords": ["health", "labs", "wearables", "genetics", "mcp"]
+}
