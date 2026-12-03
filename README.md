@@ -11,8 +11,11 @@ Wellnizz is free to use. There is no subscription or payment method. It is EU-ho
 
 | | |
 |---|---|
-| MCP endpoint | `https://app.wellnizz.com/mcp` (Streamable HTTP) |
-| Official MCP Registry | [`com.wellnizz/health`](https://github.com/modelcontextprotocol/registry) v0.6.0 |
+| MCP endpoint | `https://app.wellnizz.com/mcp` (Streamable HTTP + live SSE `GET /mcp`) |
+| Official MCP Registry | [`com.wellnizz/health`](https://registry.modelcontextprotocol.io/v0/servers?search=wellnizz) v0.6.0 |
+| Glama MCP Directory | [`glama.ai/mcp/connectors/com.wellnizz/health`](https://glama.ai/mcp/connectors/com.wellnizz/health) (browse tools, quality checks & test online in [MCP Inspector](https://glama.ai/mcp/inspector)) |
+| LobeHub MCP Marketplace | [`lobehub.com/mcp/liveforeverbetter-wellnizz-mcp`](https://lobehub.com/mcp/liveforeverbetter-wellnizz-mcp) |
+| Walkthrough Video | [`wellnizz-mcp-demo.mp4` (v0.6.0)](https://github.com/liveforeverbetter/wellnizz-mcp/releases/download/v0.6.0/wellnizz-mcp-demo.mp4) |
 | Docs | https://docs.wellnizz.com/agents-and-mcp |
 | Site | https://wellnizz.com |
 | Privacy | https://wellnizz.com/privacy/ |
@@ -48,10 +51,10 @@ You choose what to share. Typical inputs:
 - **Lab results** — PDF, CSV, or pasted values, then biomarker analysis and derived ratios
 - **DNA files** — VCF, VCF.GZ, or 23andMe-style raw text, via a private direct upload, then genetics and optional ancestry analysis
 - **Wearable file exports** — CSV or JSON uploads when a live connector is not available
-- **Android Health Connect** — through the **Wellnizz Connect** consumer app. Install it from the [Google Play testing page](https://play.google.com/apps/testing/com.foreverbetterhealthconnect.myapp), sign in with the same Wellnizz account, grant Health Connect read permissions, and start sync. Health Connect can aggregate Fitbit, Samsung Health, Google Fit, and other Android sources. Normalized signals include steps, sleep, HRV, resting heart rate, SpO2, active energy, respiratory rate, VO2max, weight, body fat, blood pressure, and blood glucose. The server cannot read Health Connect by itself; the phone has to grant access and upload the batch.
+- **Apple HealthKit Auto-Sync Webhook (iPhone)** — call `setup_apple_health_webhook` to generate your private signed webhook URL (`POST /webhooks/apple-health/:token`) with step-by-step setup guides for Health Auto Export, free Apple Shortcuts, or `export.xml` uploads.
+- **Android Health Connect** — through the **Wellnizz Connect** consumer app. Install it from the [Google Play testing page](https://play.google.com/apps/testing/com.foreverbetterhealthconnect.myapp), sign in with the same Wellnizz account, grant Health Connect read permissions, and start sync. Health Connect aggregates Garmin, Fitbit, Samsung Health, Google Fit, and other Android sources.
+- **Biological Age, 20-Gene CPIC Safety, Sub-Continental Ancestry & Proactive Agent Notifications** — compute Levine PhenoAge & 6 organ-system sub-ages (`get_biological_age`), cross-check medications against 20 CPIC Level A pharmacogenes + live labs (`check_medication_safety`), explore 107-AIM sub-continental ancestry with an inline world map (`run_ancestry_analysis`), get compatible 30x WGS & blood lab booking recommendations with LOINC/CPT codes (`recommend_health_tests`), and receive real-time proactive engagement updates over MCP Streamable HTTP SSE (`GET /mcp`, `wellnizz://notifications/unread`), HMAC-SHA256-signed outbound webhooks (`register_agent_webhook`), or the zero-setup unread inbox (`get_agent_notifications`).
 - **WHOOP and Oura** — server OAuth, offered only when the live capabilities list marks that source `available` with first-party OAuth configured. On the hosted deployment these often show as `requires_setup`. If they are not available, upload a wearable export instead.
-
-As of 19 November 2026, the public Wellnizz docs, dashboard, OpenAPI provider list, and MCP `list_capabilities` / `connect_health_source` tools document phone sync for Android Health Connect only. There is no published App Store or TestFlight link, and no `apple_health` or HealthKit provider, for an iPhone Apple Health connection.
 
 ## Privacy
 
